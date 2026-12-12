@@ -1,0 +1,15 @@
+.env
+.env.*
+*.rar
+*.zip
+*.7z
+*.sql
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log
+tmp/
+node_modules/

@@ -1,0 +1,61 @@
+/*--------------------------------------------------------------
+# Top Bar
+--------------------------------------------------------------*/
+#topbar-waktu {
+  background: #545454;
+  height: 40px;
+  font-size: 14px;
+  transition: all 0.5s;
+  z-index: 996;
+}
+
+#topbar-waktu.topbar-scrolled {
+  top: -40px;
+}
+
+#topbar-waktu .contact-info {
+  color: #444444;
+}
+
+#topbar-waktu .contact-info a {
+  line-height: 1;
+  color: #fff;
+  transition: 0.3s;
+}
+
+#topbar-waktu .contact-info a:hover {
+  color: #1977cc;
+}
+
+#topbar-waktu .contact-info i {
+  color: #1977cc;
+  padding-right: 4px;
+  margin-left: 15px;
+  line-height: 0;
+}
+
+
+
+@font-face { 
+font-family: 'digital'; 
+src: url('digital-7mono.ttf');
+} 
+
+#topbar-waktu .pull-right .topbar-time {
+  padding-left: 0px;
+  color: #00ff00;
+  font-family: 'digital';
+  font-size: 15px;
+}
+
+#topbar-waktu .pull-right .topbar-time a {
+  padding-left: 0px;
+  color: #fff;
+  font-family: 'Arial';
+  font-size: 14px;
+}
+
+#topbar-waktu .contact-info i:first-child {
+  margin-left: 0;
+}
+
