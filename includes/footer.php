@@ -275,14 +275,13 @@
     <div class="footer-brand">
       <img src="assets/img/logo-bmkg.png" alt="Logo BMKG" class="footer-logo">
       
-      <!-- Judul Stasiun -->
-      <h3>Stasiun Meteorologi Kelas I Supadio</h3>
+      <h3>Pelayanan Terpadu Satu Pintu - Badan Meteorologi, Klimatologi, dan Geofisika Provinsi Kalimantan Barat</h3>
       
       <!-- Informasi Kontak Bertingkat -->
       <ul class="footer-contact-list">
           <li>
             <i class="fa fa-map-marker"></i> 
-            <span>Jl. Adi Sucipto Km 17 Bandara Supadio Pontianak,<br>Kec. Sungai Raya, Kab. Kubu Raya, Prov. Kalimantan<br>Barat 78381</span>
+            <span>Jalan Adi Sucipto Km. 9.2,<br>Desa Parit Baru, Kec. Sungai Raya, Kab. Kubu Raya, Kalimantan Barat<br>78234</span>
           </li>
           <li>
             <i class="fa fa-phone"></i> 
@@ -345,7 +344,7 @@
 
   <!-- Baris Hak Cipta -->
   <div class="footer-bottom">
-    © 2026 Stasiun Meteorologi Kelas I Supadio — Badan Meteorologi Klimatologi dan Geofisika
+    © Copyright © PTSP BMKG KALBAR 2026
   </div>
 </footer>
 <script src="assets/js/main.js?v=12"></script>
