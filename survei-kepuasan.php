@@ -1,7 +1,6 @@
 <?php
 $pageTitle = 'Survei Kepuasan Masyarakat';
-include 'includes/head.php';
-include 'includes/navbar.php';
+include 'includes/header.php';
 ?>
 <main>
   <h1>Survei Kepuasan Masyarakat</h1>

@@ -1,7 +1,6 @@
 <?php
 $pageTitle = 'Motto';
-include 'includes/head.php';
-include 'includes/navbar.php';
+include 'includes/header.php';
 ?>
 <main>
   <h1>Motto</h1>

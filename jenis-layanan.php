@@ -1,7 +1,6 @@
 <?php
 $pageTitle = 'Jenis Layanan dan Tarif';
-include 'includes/head.php';
-include 'includes/navbar.php';
+include 'includes/header.php';
 ?>
 <main>
   <h1>Jenis Layanan dan Tarif</h1>

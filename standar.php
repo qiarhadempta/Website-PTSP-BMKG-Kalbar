@@ -1,7 +1,6 @@
 <?php
 $pageTitle = 'Standar Layanan PTSP';
-include 'includes/head.php';
-include 'includes/navbar.php';
+include 'includes/header.php';
 ?>
 <main>
   <h1>Standar Layanan PTSP</h1>
