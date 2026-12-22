@@ -14,6 +14,7 @@
                                     <li><a href="profil-motto.php">Motto</a></li>
                                     <li><a href="profil-visi-misi.php">Visi dan Misi</a></li>
                                     <li><a href="profil-tugas-pokok.php">Tugas Pokok PTSP</a></li>
+                                    <li><a href="profil-upt.php">Jaringan UPT</a></li>
                                 </ul>
                             </div>
                         </div>

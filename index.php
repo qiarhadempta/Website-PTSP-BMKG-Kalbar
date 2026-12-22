@@ -5,909 +5,295 @@ if (file_exists(__DIR__ . '/includes/header.php')) {
 }
 
 if (!function_exists('e')) {
-    function e(string $value): string {
-        return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    function e($value): string {
+        return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 }
 
-// 1. Data Slide Hero
+$langkahAlur = require __DIR__ . '/includes/alur-data.php';
+$dataTarif   = require __DIR__ . '/includes/tarif-data.php';
+$waNomor     = '628115711567'; // pastikan ini nomor resmi PTSP yang masih aktif
+$jamLayanan  = '';             // isi dari petugas, misalnya hari dan jam balas WhatsApp. Kosong = tidak ditampilkan
+
+// Ringkasan Rp 0 dibuat dari data yang sama dengan halaman jenis-layanan.php
+$frasaGratis   = array_column($dataTarif['gratis'], 3);
+$akhirGratis   = array_pop($frasaGratis);
+$ringkasGratis = 'Untuk ' . ($frasaGratis ? implode(', ', $frasaGratis) . ', dan ' : '') . $akhirGratis . '.';
+
+// 1. Slide hero
 $heroSlides = [
     [
-        'gambar' => '/ptsp/img/animasi/animasi-slider-21.jpg',
-        'judul' => 'Pelayanan Terpadu Satu Pintu Online',
+        'gambar'   => 'img/animasi/animasi-slider-21.jpg',
+        'judul'    => 'Pelayanan Terpadu Satu Pintu Online',
         'subjudul' => 'Kami melayani permintaan data dan informasi Meteorologi, Klimatologi, dan Geofisika (MKG) dengan sepenuh hati.',
     ],
     [
-        'gambar' => '/ptsp/img/animasi/animasi-slider-31.jpg',
-        'judul' => 'Ajukan Permohonan Data Secara Online',
+        'gambar'   => 'img/animasi/animasi-slider-31.jpg',
+        'judul'    => 'Ajukan Permohonan Data Secara Online',
         'subjudul' => 'Pilih layanan permohonan data Rp.0,- atau berbayar sesuai kebutuhan Anda langsung dari halaman ini.',
     ],
 ];
 
-// 2. Data 2 Kartu Permohonan Data (ganti URL dengan link Google Form asli)
+// 2. Dua kartu permohonan data
 $kartuPermohonan = [
     [
-        'tipe' => 'gratis',
-        'label' => 'Tarif Rp.0,-',
-        'judul' => 'Pengajuan Permohonan Data Rp.0,-',
-        'deskripsi' => 'Untuk kegiatan pendidikan dan penelitian nonkomersial, kegiatan pemerintah atau pemerintah daerah atas kerja sama dengan badan, kegiatan penanggulangan bencana, kegiatan pertahanan dan keamanan, kegiatan keagamaan, kegiatan sosial, dan kegiatan dalam rangka memenuhi kewajiban/komitmen internasional.',
-        'cta' => 'Isi Formulir Rp.0,-',
-        'url' => 'https://docs.google.com/forms/d/e/1FAIpQLSc0qpcdzv00v2j7mWwLhVztHVthkaW08aSiDJoNn-Bo-n0MXA/viewform',
+        'tipe'    => 'gratis',
+        'label'   => 'Tarif Rp.0,-',
+        'judul'   => 'Pengajuan Permohonan Data Rp.0,-',
+        'ringkas' => $ringkasGratis,
+        'info'    => ['Siapa yang berhak? →', 'jenis-layanan.php#gratis'],
+        'cta'     => 'Isi Formulir Rp.0,-',
+        'url'     => 'https://docs.google.com/forms/d/e/1FAIpQLSc0qpcdzv00v2j7mWwLhVztHVthkaW08aSiDJoNn-Bo-n0MXA/viewform',
     ],
     [
-        'tipe' => 'berbayar',
-        'label' => 'PNBP / Berbayar',
-        'judul' => 'Pengajuan Permohonan Data Berbayar',
-        'deskripsi' => 'Untuk klaim asuransi, kegiatan proyek, kegiatan penelitian komersial, dan kegiatan selain yang terdapat pada permohonan data dan informasi Rp.0,-.',
-        'cta' => 'Isi Formulir Berbayar',
-        'url' => 'https://docs.google.com/forms/d/e/1FAIpQLSfyQ93iAlOs3RsqT85JiRCIJMRqOicWh1ByKhSPrWS8z4Vtgg/viewform',
-    ],
-];
-
-// 3. Data 8 UPT BMKG Kalbar (lengkapi alamat, koordinat, elevasi, telp, dan wa untuk 7 UPT lainnya)
-$daftarUpt = [
-    [
-        'nama' => 'Stamet Supadio',
-        'nama_lengkap' => 'Stasiun Meteorologi Kelas I Supadio - Pontianak',
-        'lokasi' => 'Kubu Raya',
-        'foto' => '/ptsp/img/upt/supadio.jpg',
-        'alamat' => 'Jl. Adi Sucipto Km. 17 Bandara Supadio Pontianak, Kec. Sungai Raya, Kab. Kubu Raya, Kalimantan Barat',
-        'koordinat' => '0.0753° LS dan 109.1908° BT',
-        'elevasi' => '3 meter dpl',
-        'telp' => '(0561) 721-142',
-        'wa' => '08115711567',
-        'maps_query' => 'Stasiun Meteorologi Supadio Pontianak',
-    ],
-    [
-        'nama' => 'Staklim Kalbar',
-        'nama_lengkap' => 'Stasiun Klimatologi Kelas II Kalimantan Barat',
-        'lokasi' => 'Mempawah',
-        'foto' => '/ptsp/img/upt/mempawah.jpg',
-        'alamat' => 'Lengkapi alamat Staklim Kalbar, Mempawah',
-        'koordinat' => '-',
-        'elevasi' => '-',
-        'telp' => '-',
-        'wa' => '-',
-        'maps_query' => 'Stasiun Klimatologi Kalimantan Barat Mempawah',
-    ],
-    [
-        'nama' => 'Stamet Tebelian',
-        'nama_lengkap' => 'Stasiun Meteorologi Tebelian - Sintang',
-        'lokasi' => 'Sintang',
-        'foto' => '/ptsp/img/upt/sintang-nu.jpg',
-        'alamat' => 'Lengkapi alamat Stamet Tebelian, Sintang',
-        'koordinat' => '-',
-        'elevasi' => '-',
-        'telp' => '-',
-        'wa' => '-',
-        'maps_query' => 'Stasiun Meteorologi Tebelian Sintang',
-    ],
-    [
-        'nama' => 'Stamet Rahadi Oesman',
-        'nama_lengkap' => 'Stasiun Meteorologi Rahadi Oesman - Ketapang',
-        'lokasi' => 'Ketapang',
-        'foto' => '/ptsp/img/upt/ketapang.jpg',
-        'alamat' => 'Lengkapi alamat Stamet Rahadi Oesman, Ketapang',
-        'koordinat' => '-',
-        'elevasi' => '-',
-        'telp' => '-',
-        'wa' => '-',
-        'maps_query' => 'Stasiun Meteorologi Rahadi Oesman Ketapang',
-    ],
-    [
-        'nama' => 'Stamet Pangsuma',
-        'nama_lengkap' => 'Stasiun Meteorologi Pangsuma - Putussibau',
-        'lokasi' => 'Putussibau',
-        'foto' => '/ptsp/img/upt/putussibau.jpg',
-        'alamat' => 'Lengkapi alamat Stamet Pangsuma, Putussibau',
-        'koordinat' => '-',
-        'elevasi' => '-',
-        'telp' => '-',
-        'wa' => '-',
-        'maps_query' => 'Stasiun Meteorologi Pangsuma Putussibau',
-    ],
-    [
-        'nama' => 'Stamet Paloh',
-        'nama_lengkap' => 'Stasiun Meteorologi Paloh - Sambas',
-        'lokasi' => 'Sambas',
-        'foto' => '/ptsp/img/upt/paloh.jpg',
-        'alamat' => 'Lengkapi alamat Stamet Paloh, Sambas',
-        'koordinat' => '-',
-        'elevasi' => '-',
-        'telp' => '-',
-        'wa' => '-',
-        'maps_query' => 'Stasiun Meteorologi Paloh Sambas',
-    ],
-    [
-        'nama' => 'Stamet Nanga Pinoh',
-        'nama_lengkap' => 'Stasiun Meteorologi Nanga Pinoh - Melawi',
-        'lokasi' => 'Melawi',
-        'foto' => '/ptsp/img/upt/pinoh.jpg',
-        'alamat' => 'Lengkapi alamat Stamet Nanga Pinoh, Melawi',
-        'koordinat' => '-',
-        'elevasi' => '-',
-        'telp' => '-',
-        'wa' => '-',
-        'maps_query' => 'Stasiun Meteorologi Nanga Pinoh Melawi',
-    ],
-    [
-        'nama' => 'Stamar Pontianak',
-        'nama_lengkap' => 'Stasiun Meteorologi Maritim Pontianak',
-        'lokasi' => 'Pontianak',
-        'foto' => '/ptsp/img/upt/stamar.jpg',
-        'alamat' => 'Lengkapi alamat Stamar Pontianak',
-        'koordinat' => '-',
-        'elevasi' => '-',
-        'telp' => '-',
-        'wa' => '-',
-        'maps_query' => 'Stasiun Meteorologi Maritim Pontianak',
+        'tipe'    => 'berbayar',
+        'label'   => 'PNBP / Berbayar',
+        'judul'   => 'Pengajuan Permohonan Data Berbayar',
+        'ringkas' => 'Untuk kegiatan di luar ketentuan Rp.0,-, misalnya klaim asuransi, proyek, dan penelitian komersial.',
+        'info'    => ['Lihat tarif →', 'jenis-layanan.php#tarif'],
+        'cta'     => 'Isi Formulir Berbayar',
+        'url'     => 'https://docs.google.com/forms/d/e/1FAIpQLSfyQ93iAlOs3RsqT85JiRCIJMRqOicWh1ByKhSPrWS8z4Vtgg/viewform',
     ],
 ];
 ?>
 
 <style>
-  :root {
-    --navy: #071d49;
-    --blue: #1454df;
-    --blue2: #087fca;
-    --green: #059669;
-    --green-dark: #047857;
-    --ink: #15233d;
-    --muted: #64748b;
-    --line: #e2e8f0;
-    --surface: #ffffff;
-    --bg: #f4f6f9;
-    --radius: 18px;
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  .ptsp-page {
+    --navy: #071d49; --blue: #1454df; --blue2: #087fca;
+    --green: #059669; --green-dark: #047857;
+    --ink: #15233d; --muted: #64748b; --line: #e2e8f0;
+    --surface: #ffffff; --bg: #f4f6f9; --radius: 18px;
     background: var(--bg);
     color: var(--ink);
   }
+  .ptsp-page *, .ptsp-page *::before, .ptsp-page *::after { box-sizing: border-box; }
 
-  .ptsp-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
+  .ptsp-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-  /* === 1. HERO SLIDER === */
-  .ptsp-hero {
-    position: relative;
-    background: var(--navy);
-    color: #fff;
-    overflow: hidden;
-    min-height: 400px;
-  }
-  .hero-slide {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.7s ease;
-  }
-  .hero-slide.active {
-    opacity: 1;
-    pointer-events: auto;
-    position: relative;
-    min-height: 400px;
-  }
-  .hero-slide-bg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    opacity: 0.42;
-  }
-  .hero-slide-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(7, 29, 73, 0.9) 0%, rgba(7, 29, 73, 0.45) 100%);
-  }
-  .hero-slide-content {
-    position: relative;
-    z-index: 2;
-    max-width: 680px;
-    padding: 4.5rem 0 6.5rem;
-  }
-  
-  .hero-slide-content h1 {
-    margin: 0 0 0.85rem;
-    font-size: clamp(1.9rem, 4vw, 3rem);
-    line-height: 1.15;
-    font-weight: 800;
-  }
-  .hero-slide-content p {
-    margin: 0;
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: rgba(255, 255, 255, 0.88);
-  }
-  .hero-dots {
-    position: absolute;
-    left: 50%;
-    bottom: 4.2rem;
-    transform: translateX(-50%);
-    z-index: 5;
-    display: flex;
-    gap: 0.5rem;
-  }
-  .hero-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
-    border: none;
-    background: rgba(255, 255, 255, 0.4);
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-  .hero-dot.active {
-    width: 28px;
-    background: #fff;
+  /* Hero */
+  .ptsp-hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; min-height: 400px; }
+  .ptsp-slide { position: absolute; inset: 0; display: flex; align-items: center;
+                opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+  .ptsp-slide.active { opacity: 1; pointer-events: auto; position: relative; min-height: 400px; }
+  .ptsp-slide-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .75; }
+  .ptsp-slide-overlay { position: absolute; inset: 0;
+                        background: linear-gradient(90deg, rgba(7,29,73,.82) 0%, rgba(7,29,73,.25) 100%); }
+  .ptsp-slide-content { position: relative; z-index: 2; max-width: 680px; padding: 4.5rem 0 6.5rem; }
+  .ptsp-slide-content h1, .ptsp-slide-content h2 { margin: 0 0 .85rem; font-size: clamp(1.9rem, 4vw, 3rem);
+                                                   line-height: 1.15; font-weight: 800; }
+  .ptsp-slide-content p { margin: 0; font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,.88); }
+  .ptsp-hero-controls { position: absolute; left: 50%; bottom: 4.2rem; transform: translateX(-50%);
+                        z-index: 5; display: flex; align-items: center; gap: .75rem; }
+  .ptsp-dots { display: flex; gap: .5rem; }
+  .ptsp-dot { width: 10px; height: 10px; border-radius: 999px; border: none; padding: 0;
+              background: rgba(255,255,255,.4); cursor: pointer; transition: all .25s; }
+  .ptsp-dot.active { width: 28px; background: #fff; }
+
+  /* Kartu permohonan */
+  .ptsp-permohonan { position: relative; z-index: 10; margin-top: -3.5rem; padding-bottom: 2.5rem; }
+  .ptsp-permohonan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .ptsp-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+               overflow: hidden; display: flex; flex-direction: column;
+               box-shadow: 0 14px 34px rgba(7,29,73,.08); }
+  .ptsp-card-head { padding: 1.1rem 1.5rem; color: #fff; display: flex; align-items: center;
+                    justify-content: space-between; gap: .75rem; }
+  .ptsp-card.is-gratis .ptsp-card-head { background: linear-gradient(135deg, var(--blue), var(--blue2)); }
+  .ptsp-card.is-berbayar .ptsp-card-head { background: linear-gradient(135deg, var(--green), #10b981); }
+  .ptsp-card-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .ptsp-badge { font-size: .72rem; font-weight: 700; background: rgba(255,255,255,.22);
+                padding: .25rem .65rem; border-radius: 999px; white-space: nowrap; }
+  .ptsp-card-body { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; gap: 1rem; }
+  .ptsp-card-body > p { margin: 0; flex: 1; font-size: .95rem; line-height: 1.65; color: var(--muted); }
+  .ptsp-info-link { align-self: flex-start; font-size: .9rem; font-weight: 600; color: var(--ink);
+                    text-decoration: underline; text-underline-offset: 3px; }
+  .ptsp-info-link:hover { color: var(--blue); }
+  .ptsp-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem;
+              padding: .7rem 1.3rem; border-radius: 999px; color: #fff; font-weight: 700;
+              font-size: .92rem; text-decoration: none; transition: transform .2s, filter .2s; }
+  .ptsp-cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .ptsp-card.is-gratis .ptsp-cta { background: var(--blue); }
+  .ptsp-card.is-berbayar .ptsp-cta { background: var(--green-dark); }
+
+  /* Section umum */
+  .ptsp-section { padding: 0 0 2.5rem; }
+  .ptsp-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+                padding: 1.5rem 1.75rem; box-shadow: 0 6px 20px rgba(7,29,73,.04); }
+  .ptsp-link { font-size: .9rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+  .ptsp-link:hover { text-decoration: underline; }
+
+  /* Alur */
+  .ptsp-alur-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .ptsp-alur-head h2 { margin: 0; font-size: 1.15rem; color: var(--navy); }
+  .ptsp-alur-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  .ptsp-steps { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+  .ptsp-step { position: relative; }
+  .ptsp-no { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center;
+             justify-content: center; background: var(--blue); color: #fff; font-weight: 700; margin-bottom: .5rem; }
+  .ptsp-step strong { display: block; color: var(--navy); }
+  .ptsp-step p { margin: .25rem 0 0; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+  .ptsp-tag { display: inline-block; font-size: .72rem; font-style: normal; background: #e8f7ee;
+              color: var(--green-dark); padding: .1rem .5rem; border-radius: 999px; margin-top: .3rem; }
+  @media (min-width: 768px) {
+    .ptsp-steps { grid-template-columns: repeat(4, 1fr); }
+    .ptsp-step:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: 44px;
+                                         right: -10px; height: 2px; background: var(--line); }
   }
 
-  /* === 2. DUA KARTU PERMOHONAN DATA === */
-  .permohonan-section {
-    position: relative;
-    z-index: 10;
-    margin-top: -3.5rem;
-    padding-bottom: 3rem;
-  }
-  .permohonan-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-  .permohonan-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 14px 34px rgba(7, 29, 73, 0.08);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-  }
-  .permohonan-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(7, 29, 73, 0.14);
-  }
-  .permohonan-head {
-    padding: 1.1rem 1.5rem;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-  .permohonan-card.is-gratis .permohonan-head {
-    background: linear-gradient(135deg, var(--blue) 0%, var(--blue2) 100%);
-  }
-  .permohonan-card.is-berbayar .permohonan-head {
-    background: linear-gradient(135deg, var(--green) 0%, #10b981 100%);
-  }
-  .permohonan-head h2 {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
-  .permohonan-badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.22);
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .permohonan-body {
-    padding: 1.4rem 1.5rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 1.25rem;
-  }
-  .permohonan-body p {
-    margin: 0;
-    font-size: 0.93rem;
-    line-height: 1.65;
-    color: var(--muted);
-    flex: 1;
-  }
-  .permohonan-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-  .permohonan-card.is-gratis .permohonan-cta { color: var(--blue); }
-  .permohonan-card.is-berbayar .permohonan-cta { color: var(--green-dark); }
+  /* WhatsApp dan bantuan */
+  .ptsp-wa { display: flex; align-items: center; gap: 1.25rem; }
+  .ptsp-maskot { width: 110px; height: auto; flex-shrink: 0; }
+  .ptsp-wa-teks { flex: 1; }
+  .ptsp-wa-teks h3 { margin: 0 0 .25rem; font-size: 1.05rem; color: var(--navy); }
+  .ptsp-wa-teks p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .ptsp-wa-teks .ptsp-wa-jam { margin-top: .5rem; font-size: .88rem; font-weight: 600; color: var(--ink); }
+  .ptsp-wa-links { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: .6rem; }
+  .ptsp-wa-btn { white-space: nowrap; display: inline-flex; align-items: center; gap: .45rem;
+                 padding: .7rem 1.3rem; border-radius: 10px; background: #16a34a; color: #fff;
+                 font-weight: 700; font-size: .9rem; text-decoration: none; transition: background .2s, transform .2s; }
+  .ptsp-wa-btn:hover { background: #15803d; transform: translateY(-2px); }
 
-  /* === SECTION BOX UMUM === */
-  .ptsp-section {
-    padding: 0 0 2.5rem;
-  }
-  .section-box {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.75rem;
-    box-shadow: 0 8px 24px rgba(7, 29, 73, 0.04);
-  }
-  .section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 1rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .section-head h2 {
-    margin: 0;
-    font-size: 1.25rem;
-    color: var(--navy);
-  }
-  .section-head span {
-    font-size: 0.84rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-
-  /* === 3. GRID 8 UPT BMKG KALBAR === */
-  .upt-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
-  }
-  .upt-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-  }
-  .upt-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--blue);
-    box-shadow: 0 10px 24px rgba(7, 29, 73, 0.08);
-  }
-  .upt-media {
-    width: 100%;
-    height: 155px;
-    background: #e2e8f0;
-    overflow: hidden;
-  }
-  .upt-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .upt-body {
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 0.25rem;
-  }
-  .upt-body h3 {
-    margin: 0;
-    font-size: 0.98rem;
-    color: var(--navy);
-  }
-  .upt-body p {
-    margin: 0 0 0.9rem;
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
-  .upt-btn {
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    width: 100%;
-    padding: 0.5rem 0.9rem;
-    border-radius: 8px;
-    border: none;
-    background: var(--blue2);
-    color: #fff;
-    font-family: inherit;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .upt-btn:hover { background: var(--blue); }
-
-  /* === 4. KONTAK & PETA === */
-  .kontak-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.35fr;
-    gap: 2rem;
-    align-items: stretch;
-  }
-  .kontak-info h3 {
-    margin: 0 0 0.85rem;
-    font-size: 1.08rem;
-    color: var(--navy);
-    line-height: 1.4;
-  }
-  .kontak-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    font-size: 0.93rem;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-  .kontak-list strong { color: var(--ink); }
-  .kontak-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.35rem;
-    border-radius: 999px;
-    background: var(--blue);
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow: 0 8px 18px rgba(20, 84, 223, 0.25);
-    transition: background 0.2s, transform 0.2s;
-  }
-  .kontak-btn:hover {
-    background: var(--blue2);
-    transform: translateY(-2px);
-  }
-  .kontak-map {
-    width: 100%;
-    min-height: 300px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: #e2e8f0;
-  }
-  .kontak-map iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
-
-  /* === MODAL POP-UP PROFIL UPT === */
-  .upt-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(7, 29, 73, 0.6);
-    backdrop-filter: blur(3px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-  }
-  .upt-modal-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .upt-modal {
-    width: 100%;
-    max-width: 1060px;
-    max-height: 90vh;
-    background: var(--surface);
-    border-radius: 18px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 24px 60px rgba(7, 29, 73, 0.28);
-    transform: translateY(18px) scale(0.98);
-    transition: transform 0.25s ease;
-  }
-  .upt-modal-backdrop.open .upt-modal {
-    transform: translateY(0) scale(1);
-  }
-  .upt-modal-header {
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .upt-modal-header h2 {
-    margin: 0;
-    font-size: 1.05rem;
-    color: var(--muted);
-    font-weight: 700;
-  }
-  .upt-modal-close {
-    border: none;
-    background: transparent;
-    font-size: 1.5rem;
-    line-height: 1;
-    color: var(--muted);
-    cursor: pointer;
-    padding: 0.25rem;
-  }
-  .upt-modal-close:hover { color: var(--navy); }
-  .upt-modal-body {
-    padding: 1.5rem;
-    overflow-y: auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-  }
-  .upt-col-card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--blue);
-    border-radius: 12px;
-    padding: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-  }
-  .upt-col-card h3 {
-    margin: 0;
-    font-size: 1.02rem;
-    color: var(--navy);
-    line-height: 1.4;
-  }
-  .upt-modal-photo {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 8px;
-    background: #e2e8f0;
-  }
-  .upt-info-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  .upt-info-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-  }
-  .upt-info-list svg {
-    flex-shrink: 0;
-    color: var(--navy);
-    margin-top: 2px;
-  }
-  .upt-wa-link {
-    color: var(--blue);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .upt-wa-link:hover { text-decoration: underline; }
-  .upt-map-frame {
-    width: 100%;
-    height: 215px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: #e2e8f0;
-  }
-  .upt-open-maps {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--blue);
-    text-decoration: none;
-    padding: 0.4rem 0.75rem;
-    border-radius: 8px;
-    background: #eef4ff;
-  }
-  .upt-open-maps:hover { background: #dbeafe; }
-  .upt-modal-footer {
-    padding: 0.9rem 1.5rem;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: flex-end;
-  }
-  .btn-close-modal {
-    padding: 0.5rem 1.25rem;
-    border-radius: 8px;
-    border: none;
-    background: #64748b;
-    color: #fff;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .btn-close-modal:hover { background: #475569; }
-
-  /* === RESPONSIVE === */
-  @media (max-width: 992px) {
-    .upt-grid { grid-template-columns: repeat(2, 1fr); }
-    .kontak-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 900px) {
-    .upt-modal-body { grid-template-columns: 1fr; }
-  }
   @media (max-width: 768px) {
-    .permohonan-grid { grid-template-columns: 1fr; }
-    .permohonan-section { margin-top: -2rem; }
-    .hero-slide-content { padding: 3.5rem 0 4.5rem; }
-    .hero-dots { bottom: 2.8rem; }
+    .ptsp-permohonan-grid { grid-template-columns: 1fr; }
+    .ptsp-permohonan { margin-top: -2rem; }
+    .ptsp-slide-content { padding: 3.5rem 0 4.5rem; }
+    .ptsp-slide-overlay { background: rgba(7,29,73,.7); }
+    .ptsp-hero-controls { bottom: 2.8rem; }
+    .ptsp-wa { flex-direction: column; align-items: flex-start; }
+    .ptsp-maskot { width: 80px; }
   }
-  @media (max-width: 480px) {
-    .upt-grid { grid-template-columns: 1fr; }
+  @media (prefers-reduced-motion: reduce) {
+    .ptsp-slide, .ptsp-cta, .ptsp-wa-btn { transition: none; }
   }
 </style>
 
-<!-- 1. HERO SLIDER -->
-<section class="ptsp-hero" id="ptspHero">
-  <?php foreach ($heroSlides as $idx => $slide): ?>
-    <div class="hero-slide <?= $idx === 0 ? 'active' : '' ?>" data-slide="<?= $idx ?>">
-      <div class="hero-slide-bg" style="background-image: url('<?= e($slide['gambar']) ?>');"></div>
-      <div class="hero-slide-overlay"></div>
-      <div class="ptsp-container">
-        <div class="hero-slide-content">
-          <h1><?= e($slide['judul']) ?></h1>
-          <p><?= e($slide['subjudul']) ?></p>
+<div class="ptsp-page">
+
+  <!-- 1. HERO -->
+  <section class="ptsp-hero" id="ptspHero" aria-label="Sorotan layanan">
+    <?php foreach ($heroSlides as $idx => $slide): ?>
+      <?php $tagJudul = $idx === 0 ? 'h1' : 'h2'; ?>
+      <div class="ptsp-slide <?= $idx === 0 ? 'active' : '' ?>" aria-hidden="<?= $idx === 0 ? 'false' : 'true' ?>">
+        <div class="ptsp-slide-bg" style="background-image: url('<?= e($slide['gambar']) ?>');"></div>
+        <div class="ptsp-slide-overlay"></div>
+        <div class="ptsp-container">
+          <div class="ptsp-slide-content">
+            <<?= $tagJudul ?>><?= e($slide['judul']) ?></<?= $tagJudul ?>>
+            <p><?= e($slide['subjudul']) ?></p>
+          </div>
         </div>
       </div>
-    </div>
-  <?php endforeach; ?>
-
-  <div class="hero-dots" aria-label="Navigasi slide">
-    <?php foreach ($heroSlides as $idx => $_): ?>
-      <button type="button" class="hero-dot <?= $idx === 0 ? 'active' : '' ?>" data-target="<?= $idx ?>" aria-label="Slide <?= $idx + 1 ?>"></button>
     <?php endforeach; ?>
-  </div>
-</section>
 
-<!-- 2. DUA KARTU PERMOHONAN DATA -->
-<section class="permohonan-section">
-  <div class="ptsp-container">
-    <div class="permohonan-grid">
-      <?php foreach ($kartuPermohonan as $kartu): ?>
-        <a href="<?= e($kartu['url']) ?>" target="_blank" rel="noopener noreferrer" class="permohonan-card is-<?= e($kartu['tipe']) ?>">
-          <div class="permohonan-head">
-            <h2><?= e($kartu['judul']) ?></h2>
-            <span class="permohonan-badge"><?= e($kartu['label']) ?></span>
-          </div>
-          <div class="permohonan-body">
-            <p><?= e($kartu['deskripsi']) ?></p>
-            <span class="permohonan-cta"><?= e($kartu['cta']) ?> ↗</span>
-          </div>
-        </a>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-
-<!-- 3. UPT BMKG KALBAR -->
-<section class="ptsp-section">
-  <div class="ptsp-container">
-    <div class="section-box">
-      <div class="section-head">
-        <h2>UPT BMKG Kalbar</h2>
-        <span>8 Unit Pelaksana Teknis</span>
+    <div class="ptsp-hero-controls" id="heroControls">
+      <div class="ptsp-dots">
+        <?php foreach ($heroSlides as $idx => $_): ?>
+          <button type="button" class="ptsp-dot <?= $idx === 0 ? 'active' : '' ?>" data-target="<?= $idx ?>" aria-label="Slide <?= $idx + 1 ?>"></button>
+        <?php endforeach; ?>
       </div>
+    </div>
+  </section>
 
-      <div class="upt-grid">
-        <?php foreach ($daftarUpt as $idx => $upt): ?>
-          <article class="upt-card">
-            <div class="upt-media">
-              <img src="<?= e($upt['foto']) ?>" alt="<?= e($upt['nama']) ?>" loading="lazy" onerror="this.style.display='none'">
-            </div>
-            <div class="upt-body">
-              <h3><?= e($upt['nama']) ?></h3>
-              <p><?= e($upt['lokasi']) ?></p>
-              <button type="button" class="upt-btn" data-upt-index="<?= $idx ?>">Lihat Detail</button>
+  <!-- 2. DUA KARTU PERMOHONAN -->
+  <section class="ptsp-permohonan">
+    <div class="ptsp-container">
+      <div class="ptsp-permohonan-grid">
+        <?php foreach ($kartuPermohonan as $kartu): ?>
+          <article class="ptsp-card is-<?= e($kartu['tipe']) ?>">
+            <header class="ptsp-card-head">
+              <h2><?= e($kartu['judul']) ?></h2>
+              <span class="ptsp-badge"><?= e($kartu['label']) ?></span>
+            </header>
+            <div class="ptsp-card-body">
+              <p><?= e($kartu['ringkas']) ?></p>
+              <a href="<?= e($kartu['info'][1]) ?>" class="ptsp-info-link"><?= e($kartu['info'][0]) ?></a>
+              <a href="<?= e($kartu['url']) ?>" target="_blank" rel="noopener noreferrer" class="ptsp-cta">
+                <?= e($kartu['cta']) ?> ↗
+              </a>
             </div>
           </article>
         <?php endforeach; ?>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- 4. KONTAK KAMI & PETA LOKASI -->
-<section class="ptsp-section">
-  <div class="ptsp-container">
-    <div class="section-box">
-      <div class="section-head">
-        <h2>Kontak Kami</h2>
-      </div>
-
-      <div class="kontak-grid">
-        <div class="kontak-info">
-          <h3>Pelayanan Terpadu Satu Pintu — Badan Meteorologi, Klimatologi, dan Geofisika Provinsi Kalimantan Barat</h3>
-          <ul class="kontak-list">
-            <li>
-              <strong>Alamat:</strong><br>
-              Jalan Adi Sucipto Km. 17, Komp. Bandara Supadio, Kec. Sungai Raya, Kab. Kubu Raya, Kalimantan Barat
+  <!-- 3. ALUR PERMOHONAN (TIMELINE RINGKAS) -->
+  <section class="ptsp-section">
+    <div class="ptsp-container">
+      <div class="ptsp-panel">
+        <div class="ptsp-alur-head">
+          <h2>Alur permohonan data</h2>
+          <div class="ptsp-alur-links">
+            <a href="formulir-permohonan.php" class="ptsp-link">Berkas yang perlu disiapkan →</a>
+            <a href="alur.php" class="ptsp-link">Lihat alur lengkap →</a>
+          </div>
+        </div>
+        <ol class="ptsp-steps">
+          <?php foreach ($langkahAlur as $i => $langkah): ?>
+            <li class="ptsp-step">
+              <span class="ptsp-no"><?= $i + 1 ?></span>
+              <strong><?= e($langkah['judul']) ?></strong>
+              <?php if ($langkah['khusus'] === 'berbayar'): ?><em class="ptsp-tag">khusus berbayar</em><?php endif; ?>
+              <p><?= e($langkah['ringkas']) ?></p>
             </li>
-            <li><strong>WhatsApp:</strong> 0811-5711-567</li>
-            <li><strong>Email:</strong> stamet.supadio@bmkg.go.id</li>
-          </ul>
-          <a href="https://maps.google.com/?q=PTSP+BMKG+Provinsi+Kalimantan+Barat" target="_blank" rel="noopener noreferrer" class="kontak-btn">
-            Rute menuju gedung PTSP BMKG Kalbar ↗
-          </a>
+          <?php endforeach; ?>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHATSAPP DAN BANTUAN -->
+  <section class="ptsp-section" style="padding-bottom: 3.5rem;">
+    <div class="ptsp-container">
+      <div class="ptsp-panel ptsp-wa">
+        <img class="ptsp-maskot" src="img/simega-live-chat.png" alt="" width="110" height="110" loading="lazy">
+        <div class="ptsp-wa-teks">
+          <h3>Butuh informasi atau konsultasi data?</h3>
+          <p>Hubungi WhatsApp resmi Pelayanan Terpadu Satu Pintu BMKG Provinsi Kalimantan Barat.</p>
+          <?php if ($jamLayanan !== ''): ?>
+            <p class="ptsp-wa-jam">Jam layanan: <?= e($jamLayanan) ?></p>
+          <?php endif; ?>
+          <div class="ptsp-wa-links">
+            <a href="faq.php" class="ptsp-link">Pertanyaan umum →</a>
+            <a href="profil-kontak.php" class="ptsp-link">Alamat dan kontak →</a>
+          </div>
         </div>
-
-        <div class="kontak-map">
-          <iframe
-            src="https://www.google.com/maps?q=Stasiun+Meteorologi+Supadio+Pontianak&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Lokasi PTSP BMKG Provinsi Kalimantan Barat">
-          </iframe>
-        </div>
+        <a href="https://wa.me/<?= e($waNomor) ?>" target="_blank" rel="noopener noreferrer" class="ptsp-wa-btn">Hubungi Petugas ↗</a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- MODAL POP-UP PROFIL UPT -->
-<div class="upt-modal-backdrop" id="uptModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="uptModalTitle">
-  <div class="upt-modal">
-    <div class="upt-modal-header">
-      <h2 id="uptModalTitle">Profil UPT BMKG Kalbar</h2>
-      <button type="button" class="upt-modal-close" id="uptModalCloseX" aria-label="Tutup">&times;</button>
-    </div>
-
-    <div class="upt-modal-body">
-      <div class="upt-col-card">
-        <h3 id="modalUptNama">-</h3>
-        <img id="modalUptFoto" class="upt-modal-photo" src="" alt="Foto Stasiun">
-      </div>
-
-      <div class="upt-col-card">
-        <h3>Kontak Kami:</h3>
-        <ul class="upt-info-list">
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M16 10h.01M8 10h.01"/></svg>
-            <span id="modalUptAlamat">-</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span id="modalUptKoordinat">-</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 7c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>
-            <span id="modalUptElevasi">-</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <div>
-              <div id="modalUptTelp">-</div>
-              <a id="modalUptWa" href="#" target="_blank" rel="noopener noreferrer" class="upt-wa-link">-</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div class="upt-col-card">
-        <h3>Cek Lokasi Kami:</h3>
-        <a id="modalUptMapsBtn" href="#" target="_blank" rel="noopener noreferrer" class="upt-open-maps">Buka di Maps ↗</a>
-        <iframe id="modalUptMapFrame" class="upt-map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi UPT"></iframe>
-      </div>
-    </div>
-
-    <div class="upt-modal-footer">
-      <button type="button" class="btn-close-modal" id="uptModalCloseBtn">Close</button>
-    </div>
-  </div>
 </div>
 
 <script>
-  // === 1. HERO SLIDER ===
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  const dots = Array.from(document.querySelectorAll('.hero-dot'));
-  let currentSlide = 0;
-  let slideTimer = null;
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.ptsp-slide'));
+    const dots = Array.from(document.querySelectorAll('.ptsp-dot'));
+    const controls = document.getElementById('heroControls');
+    const hero = document.getElementById('ptspHero');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0, timer = null;
 
-  function goToSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
-    dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
-  }
+    if (slides.length < 2) { controls.hidden = true; return; }
 
-  function startAutoSlide() {
-    slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5500);
-  }
-
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      clearInterval(slideTimer);
-      goToSlide(Number(dot.dataset.target));
-      startAutoSlide();
-    });
-  });
-
-  if (slides.length > 1) startAutoSlide();
-
-  // === 2. MODAL POP-UP PROFIL UPT ===
-  const daftarUptData = <?= json_encode($daftarUpt, JSON_UNESCAPED_UNICODE) ?>;
-  const modalBackdrop = document.getElementById('uptModalBackdrop');
-  const modalNama = document.getElementById('modalUptNama');
-  const modalFoto = document.getElementById('modalUptFoto');
-  const modalAlamat = document.getElementById('modalUptAlamat');
-  const modalKoordinat = document.getElementById('modalUptKoordinat');
-  const modalElevasi = document.getElementById('modalUptElevasi');
-  const modalTelp = document.getElementById('modalUptTelp');
-  const modalWa = document.getElementById('modalUptWa');
-  const modalMapsBtn = document.getElementById('modalUptMapsBtn');
-  const modalMapFrame = document.getElementById('modalUptMapFrame');
-
-  function openUptModal(idx) {
-    const upt = daftarUptData[idx];
-    if (!upt) return;
-
-    modalNama.textContent = upt.nama_lengkap || upt.nama;
-    modalFoto.src = upt.foto;
-    modalFoto.alt = upt.nama_lengkap || upt.nama;
-    modalAlamat.textContent = upt.alamat;
-    modalKoordinat.textContent = upt.koordinat;
-    modalElevasi.textContent = upt.elevasi;
-    modalTelp.textContent = upt.telp;
-
-    const waNumber = (upt.wa || '').replace(/[^0-9]/g, '');
-    if (waNumber) {
-      modalWa.textContent = upt.wa;
-      modalWa.href = `https://wa.me/${waNumber.startsWith('0') ? '62' + waNumber.slice(1) : waNumber}`;
-      modalWa.style.display = 'inline-block';
-    } else {
-      modalWa.style.display = 'none';
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => {
+        s.classList.toggle('active', n === current);
+        s.setAttribute('aria-hidden', n === current ? 'false' : 'true');
+      });
+      dots.forEach((d, n) => d.classList.toggle('active', n === current));
     }
+    function stop() { clearInterval(timer); timer = null; }
+    function start() { stop(); if (!reduceMotion) timer = setInterval(() => show(current + 1), 6000); }
 
-    const q = encodeURIComponent(upt.maps_query || upt.nama);
-    modalMapsBtn.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
-    modalMapFrame.src = `https://www.google.com/maps?q=${q}&output=embed`;
+    dots.forEach(d => d.addEventListener('click', () => { show(Number(d.dataset.target)); start(); }));
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+    hero.addEventListener('focusin', stop);
+    hero.addEventListener('focusout', start);
 
-    modalBackdrop.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeUptModal() {
-    modalBackdrop.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('.upt-btn[data-upt-index]').forEach(btn => {
-    btn.addEventListener('click', () => openUptModal(Number(btn.dataset.uptIndex)));
-  });
-
-  document.getElementById('uptModalCloseX').addEventListener('click', closeUptModal);
-  document.getElementById('uptModalCloseBtn').addEventListener('click', closeUptModal);
-  modalBackdrop.addEventListener('click', e => {
-    if (e.target === modalBackdrop) closeUptModal();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeUptModal();
-  });
+    start();
+  })();
 </script>
 
 <?php
