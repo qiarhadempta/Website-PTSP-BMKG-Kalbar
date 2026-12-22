@@ -1,7 +1,6 @@
 <?php
 $pageTitle = 'Formulir Permohonan';
-include 'includes/head.php';
-include 'includes/navbar.php';
+include 'includes/header.php';
 ?>
 <main>
   <h1>Formulir Permohonan</h1>
