@@ -28,9 +28,9 @@ $daftarFaq = [
         'tanya' => 'Bagaimana cara mengajukan permohonan layanan bagi mahasiswa?',
         'jawab' => '<p>Mahasiswa diberlakukan tarif nol rupiah dengan syarat kelengkapan sebagai berikut:</p>
             <ol>
-                <li>Surat pengantar (sesuai contoh A) — dapat diunduh di halaman <a href="formulir-permohonan.php">Formulir Permohonan</a>.</li>
-                <li>Surat pernyataan (sesuai contoh B) — dapat diunduh di halaman <a href="formulir-permohonan.php">Formulir Permohonan</a>.</li>
-                <li>Surat permohonan (sesuai contoh C) — dapat diunduh di halaman <a href="formulir-permohonan.php">Formulir Permohonan</a>.</li>
+                <li>Surat pengantar (sesuai contoh A), dapat diunduh di halaman <a href="formulir-permohonan.php">Formulir Permohonan</a>.</li>
+                <li>Surat pernyataan (sesuai contoh B), dapat diunduh di halaman <a href="formulir-permohonan.php">Formulir Permohonan</a>.</li>
+                <li>Surat permohonan (sesuai contoh C), dapat diunduh di halaman <a href="formulir-permohonan.php">Formulir Permohonan</a>.</li>
                 <li>Proposal penelitian yang sudah disetujui dosen pembimbing atau promotor terhadap satu jenis informasi yang diminta pada satu judul penelitian yang dilengkapi dengan cakupan wilayah tertentu paling banyak 3 (tiga) lokasi dan periode waktu paling lama 5 (lima) tahun.</li>
                 <li>Fotokopi KTM atau KTP.</li>
             </ol>
