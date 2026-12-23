@@ -11,9 +11,9 @@
                                 <span class="mega-menu-title">Profil PTSP</span>
                                 <ul>
                                     <li><a href="profil-kontak.php">Kontak Kami</a></li>
-                                    <li><a href="profil-motto.php">Motto</a></li>
-                                    <li><a href="profil-visi-misi.php">Visi dan Misi</a></li>
-                                    <li><a href="profil-tugas-pokok.php">Tugas Pokok PTSP</a></li>
+                                    <li><a href="profil.php#motto">Motto</a></li>
+                                    <li><a href="profil.php#visi-misi">Visi dan Misi</a></li>
+                                    <li><a href="profil.php#tugas-pokok">Tugas Pokok PTSP</a></li>
                                     <li><a href="profil-upt.php">Jaringan UPT</a></li>
                                 </ul>
                             </div>
