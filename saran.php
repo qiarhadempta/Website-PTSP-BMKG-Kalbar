@@ -1,7 +1,6 @@
 <?php
 $pageTitle = 'Saran';
-include 'includes/head.php';
-include 'includes/navbar.php';
+include 'includes/header.php';
 ?>
 <main>
   <h1>Saran</h1>
