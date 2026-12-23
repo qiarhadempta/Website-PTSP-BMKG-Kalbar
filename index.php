@@ -12,8 +12,9 @@ if (!function_exists('e')) {
 
 $langkahAlur = require __DIR__ . '/includes/alur-data.php';
 $dataTarif   = require __DIR__ . '/includes/tarif-data.php';
-$waNomor     = '628115711567'; // pastikan ini nomor resmi PTSP yang masih aktif
-$jamLayanan  = '';             // isi dari petugas, misalnya hari dan jam balas WhatsApp. Kosong = tidak ditampilkan
+$kontak     = require __DIR__ . '/includes/kontak-data.php';
+$waNomor    = $kontak['wa'];
+$jamLayanan = $kontak['jam'];
 
 // Ringkasan Rp 0 dibuat dari data yang sama dengan halaman jenis-layanan.php
 $frasaGratis   = array_column($dataTarif['gratis'], 3);
