@@ -146,7 +146,7 @@ $daftarFaq = [
     <div class="ptsp-container">
       <article class="ptsp-faq-card">
         <?php foreach ($daftarFaq as $idx => $faq): ?>
-          <details class="ptsp-faq-item" <?= $idx === 0 ? 'open' : '' ?>>
+          <details class="ptsp-faq-item" name="faq-ptsp" <?= $idx === 0 ? 'open' : '' ?>>
             <summary><?= e($faq['tanya']) ?></summary>
             <div class="ptsp-faq-answer"><?= $faq['jawab'] ?></div>
           </details>
