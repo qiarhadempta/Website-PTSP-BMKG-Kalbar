@@ -24,12 +24,12 @@ $linkArah  = ($k['lat'] !== null && $k['lng'] !== null)
 
   .ptsp-pagehead { background: var(--navy); color: #fff; padding: 2.25rem 0; }
   .ptsp-pagehead h1 { margin: 0 0 .45rem; font-size: clamp(1.7rem, 3.5vw, 2.3rem); }
-  .ptsp-pagehead p { margin: 0; color: rgba(255,255,255,.85); max-width: 640px; line-height: 1.6; }
+  .ptsp-pagehead p { margin: 0; color: rgba(255,255,255,.85); max-width: 640px; line-height: 1.6; text-align: justify; }
 
   .ptsp-kontak { padding: 2rem 0 3.5rem; }
   .ptsp-info-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
   .ptsp-info { display: flex; gap: .9rem; align-items: flex-start; background: var(--surface);
-               border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: var(--radius);
+               border: 1px solid var(--line); border-radius: var(--radius);
                padding: 1.15rem 1.25rem; }
   .ptsp-ikon { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #eef4ff; color: var(--blue);
                display: flex; align-items: center; justify-content: center; }

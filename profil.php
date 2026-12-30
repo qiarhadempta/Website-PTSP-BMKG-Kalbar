@@ -133,7 +133,7 @@ function ikonSvg(string $isi): string {
     max-width: 620px;
   }
   .ptsp-pagehead h1 { margin: 0 0 .5rem; font-size: clamp(1.85rem, 3.8vw, 2.5rem); }
-  .ptsp-pagehead p { margin: 0; color: rgba(255,255,255,.85); line-height: 1.65; }
+  .ptsp-pagehead p { margin: 0; color: rgba(255,255,255,.85); line-height: 1.65; text-align: justify; }
   .ptsp-head-mascot {
     flex-shrink: 0;
     width: 155px;

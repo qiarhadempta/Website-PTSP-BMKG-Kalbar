@@ -1,5 +1,5 @@
 <?php
-$pageTitle = 'Beranda — PTSP Online BMKG Provinsi Kalimantan Barat';
+$pageTitle = 'Beranda | PTSP Online BMKG Provinsi Kalimantan Barat';
 if (file_exists(__DIR__ . '/includes/header.php')) {
     include __DIR__ . '/includes/header.php';
 }
@@ -26,12 +26,12 @@ $heroSlides = [
     [
         'gambar'   => 'img/animasi/animasi-slider-21.jpg',
         'judul'    => 'Pelayanan Terpadu Satu Pintu Online',
-        'subjudul' => 'Kami melayani permintaan data dan informasi Meteorologi, Klimatologi, dan Geofisika (MKG) dengan sepenuh hati.',
+        'subjudul' => 'Layanan permohonan data dan informasi Meteorologi, Klimatologi, dan Geofisika (MKG) BMKG Provinsi Kalimantan Barat secara daring, cepat, dan transparan.',
     ],
     [
         'gambar'   => 'img/animasi/animasi-slider-31.jpg',
         'judul'    => 'Ajukan Permohonan Data Secara Online',
-        'subjudul' => 'Pilih layanan permohonan data Rp.0,- atau berbayar sesuai kebutuhan Anda langsung dari halaman ini.',
+        'subjudul' => 'Tidak perlu membuat akun. Pilih layanan permohonan data Rp.0,- atau berbayar sesuai kebutuhan Anda langsung dari halaman ini.',
     ],
 ];
 
@@ -50,7 +50,7 @@ $kartuPermohonan = [
         'tipe'    => 'berbayar',
         'label'   => 'PNBP / Berbayar',
         'judul'   => 'Pengajuan Permohonan Data Berbayar',
-        'ringkas' => 'Untuk kegiatan di luar ketentuan Rp.0,-, misalnya klaim asuransi, proyek, dan penelitian komersial.',
+        'ringkas' => 'Untuk kegiatan di luar ketentuan Rp.0,-, seperti klaim asuransi, proyek, dan penelitian komersial.',
         'info'    => ['Lihat tarif →', 'jenis-layanan.php#tarif'],
         'cta'     => 'Isi Formulir Berbayar',
         'url'     => 'https://docs.google.com/forms/d/e/1FAIpQLSfyQ93iAlOs3RsqT85JiRCIJMRqOicWh1ByKhSPrWS8z4Vtgg/viewform',
@@ -82,7 +82,8 @@ $kartuPermohonan = [
   .ptsp-slide-content { position: relative; z-index: 2; max-width: 680px; padding: 4.5rem 0 6.5rem; }
   .ptsp-slide-content h1, .ptsp-slide-content h2 { margin: 0 0 .85rem; font-size: clamp(1.9rem, 4vw, 3rem);
                                                    line-height: 1.15; font-weight: 800; }
-  .ptsp-slide-content p { margin: 0; font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,.88); }
+  .ptsp-slide-content p { margin: 0; font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,.88);
+                          text-align: justify; }
   .ptsp-hero-controls { position: absolute; left: 50%; bottom: 4.2rem; transform: translateX(-50%);
                         z-index: 5; display: flex; align-items: center; gap: .75rem; }
   .ptsp-dots { display: flex; gap: .5rem; }

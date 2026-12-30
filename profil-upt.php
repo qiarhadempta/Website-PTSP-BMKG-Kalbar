@@ -1,5 +1,5 @@
 <?php
-$pageTitle = 'Jaringan UPT BMKG Kalimantan Barat — PTSP BMKG Kalbar';
+$pageTitle = 'Jaringan UPT BMKG Kalimantan Barat | PTSP BMKG Kalbar';
 if (file_exists(__DIR__ . '/includes/header.php')) {
     include __DIR__ . '/includes/header.php';
 }
@@ -127,7 +127,7 @@ $daftarUpt = [
 
   .ptsp-pagehead { background: var(--navy); color: #fff; padding: 2.25rem 0; }
   .ptsp-pagehead h1 { margin: 0 0 .45rem; font-size: clamp(1.7rem, 3.5vw, 2.3rem); }
-  .ptsp-pagehead p { margin: 0; color: rgba(255,255,255,.85); max-width: 680px; line-height: 1.6; }
+  .ptsp-pagehead p { margin: 0; color: rgba(255,255,255,.85); max-width: 680px; line-height: 1.6; text-align: justify; }
 
   .upt-section { padding: 2.5rem 0 3.5rem; }
   .upt-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(4, 1fr); }
@@ -135,18 +135,33 @@ $daftarUpt = [
   @media (max-width: 560px)  { .upt-grid { grid-template-columns: 1fr; } }
 
   .upt-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    overflow: hidden; display: flex; flex-direction: column; text-align: center;
-    padding: 0; cursor: pointer; font: inherit; color: inherit;
-    box-shadow: 0 6px 18px rgba(7,29,73,.05);
-    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    background: var(--surface);
+    border: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(7,29,73,.05);
+    transition: transform .2s ease, box-shadow .2s ease;
   }
   .upt-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(7,29,73,.1);
-    border-color: #bfdbfe;
+    box-shadow: 0 0 0 1px #bfdbfe, 0 14px 28px rgba(7,29,73,.1);
   }
-  .upt-thumb { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #e2e8f0; display: block; }
+  .upt-thumb {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    background: #e2e8f0;
+    display: block;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  
   .upt-card-body { padding: 1rem 1.1rem 1.25rem; display: flex; flex-direction: column; align-items: center; flex: 1; gap: .3rem; }
   .upt-card-body h2 { margin: 0; font-size: .98rem; line-height: 1.4; color: var(--navy); }
   .upt-kota { font-size: .88rem; color: var(--muted); }
@@ -181,11 +196,21 @@ $daftarUpt = [
   @media (max-width: 860px) { .upt-modal-grid { grid-template-columns: 1fr; } }
 
   .upt-col {
-    background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--blue);
+    background: var(--surface); border: 1px solid var(--line);
     border-radius: 14px; padding: 1.15rem; display: flex; flex-direction: column; gap: .75rem;
+    overflow: hidden;
+  }
+  .upt-col-foto {
+    padding: 0; gap: 0; border: 0; box-shadow: 0 0 0 1px var(--line);
+  }
+  .upt-col-foto h3 {
+    padding: 1.15rem 1.15rem .85rem;
   }
   .upt-col h3 { margin: 0; font-size: 1rem; color: var(--navy); line-height: 1.4; }
-  .upt-modal-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; background: #e2e8f0; }
+  .upt-modal-img {
+    width: 100%; flex: 1; min-height: 220px; object-fit: cover; display: block; background: #e2e8f0;
+    border-radius: 0 0 14px 14px;
+  }
 
   .upt-info-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
   .upt-info-list li { display: flex; flex-direction: column; gap: .1rem; font-size: .9rem; line-height: 1.5; }
@@ -218,11 +243,14 @@ $daftarUpt = [
   <section class="upt-section">
     <div class="ptsp-container">
       <div class="upt-grid">
-        <?php foreach ($daftarUpt as $upt): ?>
+        <?php foreach ($daftarUpt as $upt):
+          $fotoPath = __DIR__ . '/' . $upt['foto'];
+          $fotoUrl  = $upt['foto'] . (file_exists($fotoPath) ? '?v=' . filemtime($fotoPath) : '');
+        ?>
           <button type="button" class="upt-card"
             data-nama="<?= e($upt['nama']) ?>"
             data-kota="<?= e($upt['kota']) ?>"
-            data-foto="<?= e($upt['foto']) ?>"
+            data-foto="<?= e($fotoUrl) ?>"
             data-alamat="<?= e($upt['alamat']) ?>"
             data-koordinat="<?= e($upt['koordinat']) ?>"
             data-elevasi="<?= e($upt['elevasi']) ?>"
@@ -231,7 +259,7 @@ $daftarUpt = [
             data-wa="<?= e($upt['wa']) ?>"
             data-map-embed="<?= e($upt['map_embed']) ?>"
             data-map-link="<?= e($upt['map_link']) ?>">
-            <img src="<?= e($upt['foto']) ?>" alt="<?= e($upt['nama']) ?>" class="upt-thumb" loading="lazy">
+            <img src="<?= e($fotoUrl) ?>" alt="<?= e($upt['nama']) ?>" class="upt-thumb" loading="lazy">
             <div class="upt-card-body">
               <h2><?= e($upt['nama']) ?></h2>
               <span class="upt-kota"><?= e($upt['kota']) ?></span>
@@ -255,7 +283,7 @@ $daftarUpt = [
     <div class="upt-modal-body">
       <div class="upt-modal-grid">
         <!-- Kolom 1: Nama & Foto -->
-        <div class="upt-col">
+        <div class="upt-col upt-col-foto">
           <h3 id="uptModalTitle"></h3>
           <img id="uptModalImg" src="" alt="" class="upt-modal-img">
         </div>
@@ -299,7 +327,7 @@ $daftarUpt = [
 
     function openModal(card) {
       const d = card.dataset;
-      document.getElementById('uptModalTitle').textContent = d.nama + ' — ' + d.kota;
+      document.getElementById('uptModalTitle').textContent = d.nama + ', ' + d.kota;
       const img = document.getElementById('uptModalImg');
       img.src = d.foto;
       img.alt = d.nama;

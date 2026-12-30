@@ -11,6 +11,7 @@ if (!function_exists('rupiah')) {
 }
 
 $data        = require __DIR__ . '/includes/tarif-data.php';
+<<<<<<< Updated upstream
 $berkasTarif = 'docs/pp-47-2018-jenis-dan-tarif-pnbp-bmkg.pdf';
 
 // Ikon card layanan gratis, dicocokkan dengan judul card
@@ -29,6 +30,9 @@ $ikonGratis = [
     'Kewajiban atau komitmen internasional' => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
 ];
 $ikonDefault = '<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>';
+=======
+$berkasTarif = 'docs/tarif-pnbp.pdf';
+>>>>>>> Stashed changes
 ?>
 
 <style>
@@ -44,7 +48,7 @@ $ikonDefault = '<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>';
   .ptsp-pagehead { background: var(--navy); color: #fff; padding: 2.25rem 0; }
   .ptsp-pagehead .ptsp-container { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
   .ptsp-pagehead h1 { margin: 0 0 .5rem; font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
-  .ptsp-pagehead p { margin: 0; max-width: 680px; color: rgba(255,255,255,.85); line-height: 1.6; }
+  .ptsp-pagehead p { margin: 0; max-width: 680px; color: rgba(255,255,255,.85); line-height: 1.6; text-align: justify; }
   .ptsp-maskot { width: 120px; height: auto; flex-shrink: 0; }
   @media (max-width: 640px) { .ptsp-maskot { display: none; } }
 

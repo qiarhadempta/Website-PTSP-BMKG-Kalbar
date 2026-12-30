@@ -49,7 +49,7 @@ $laporanIkm = [
 
   .ptsp-pagehead { background: var(--navy); color: #fff; padding: 2.25rem 0; }
   .ptsp-pagehead h1 { margin: 0 0 .5rem; font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
-  .ptsp-pagehead p { margin: 0; max-width: 680px; color: rgba(255,255,255,.85); line-height: 1.6; }
+  .ptsp-pagehead p { margin: 0; max-width: 680px; color: rgba(255,255,255,.85); line-height: 1.6; text-align: justify; }
 
   .ptsp-block { padding: 2.5rem 0 0; }
   .ptsp-block-last { padding: 2rem 0 3.5rem; }
