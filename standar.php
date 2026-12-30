@@ -47,7 +47,6 @@ $layanan = [
     .standar .maskot { width: 130px; }
     .standar .samping { gap: 12px; }
   }
-<<<<<<< Updated upstream
   .banner-standar { background: #071d49; color: #fff; padding: 2.25rem 0; }
   .banner-standar .isi { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
   .banner-standar h1 { margin: 0 0 .5rem; color: #fff; font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
@@ -66,17 +65,6 @@ $layanan = [
                                   line-height: 22px; border-radius: 999px; background: #d1fae5; }
   .standar .jam { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 8px 8px 16px; }
 
-=======
-  .banner-standar { background: #061d49; color: #fff; padding: 40px 0; }
-  .banner-standar .isi { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: 0 clamp(18px, 4vw, 48px); box-sizing: border-box; margin: 0 auto; }
-  .banner-standar h1 { margin: 0 0 .5rem; color: #fff; font-size: clamp(1.7rem, 3.5vw, 2.4rem); line-height: 1.2; }
-  .banner-standar p { margin: 0; max-width: 620px; line-height: 1.6; color: #dbe3ef; text-align: justify; }
-  .banner-standar img { width: 180px; height: auto; flex-shrink: 0; }
-  @media (max-width: 700px) {
-    .banner-standar { padding: 28px 0; }
-    .banner-standar img { width: 96px; }
-  }
->>>>>>> Stashed changes
 </style>
 
 <header class="banner-standar">

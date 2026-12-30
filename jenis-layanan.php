@@ -11,7 +11,6 @@ if (!function_exists('rupiah')) {
 }
 
 $data        = require __DIR__ . '/includes/tarif-data.php';
-<<<<<<< Updated upstream
 $berkasTarif = 'docs/pp-47-2018-jenis-dan-tarif-pnbp-bmkg.pdf';
 
 // Ikon card layanan gratis, dicocokkan dengan judul card
@@ -30,9 +29,7 @@ $ikonGratis = [
     'Kewajiban atau komitmen internasional' => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
 ];
 $ikonDefault = '<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>';
-=======
 $berkasTarif = 'docs/tarif-pnbp.pdf';
->>>>>>> Stashed changes
 ?>
 
 <style>
