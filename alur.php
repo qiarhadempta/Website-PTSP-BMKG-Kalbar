@@ -42,12 +42,29 @@ $jalur = [
 ];
 ?>
 <style>
-  .banner-alur { background: #071d49; color: #fff; padding: 2.25rem 0; }
-  .banner-alur .isi { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-  .banner-alur h1 { margin: 0 0 .5rem; color: #fff; font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
-  .banner-alur p { margin: 0; max-width: 680px; color: rgba(255,255,255,.85); line-height: 1.6; }
-  .banner-alur img { width: 150px; height: auto; flex-shrink: 0; }
-  @media (max-width: 640px) { .banner-alur img { display: none; } }
+  /* Header Alur Pelayanan — disesuaikan dengan format header Profil PTSP */
+  .banner-alur { background: #071d49; color: #fff; padding: 1.5rem 0; }
+  .banner-alur .isi {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; box-sizing: border-box; max-width: 1200px;
+    margin: 0 auto; padding: 0 24px;
+  }
+  .banner-alur .isi > div { max-width: 620px; }
+  .banner-alur h1 {
+    margin: 0 0 .5rem; color: #fff;
+    font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+  }
+  .banner-alur p {
+    margin: 0; color: rgba(255,255,255,.85); line-height: 1.65;
+  }
+  .banner-alur img {
+    width: 185px; height: auto; flex-shrink: 0; display: block;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .28));
+  }
+  @media (max-width: 700px) {
+    .banner-alur .isi { flex-direction: column; text-align: center; gap: 1rem; }
+    .banner-alur img { width: 135px; }
+  }
 
   .alur { max-width: 1000px; margin: 32px auto; padding: 0 16px; }
   .alur .pilihan { display: flex; width: max-content; max-width: 100%; margin: 0 auto 32px; padding: 5px; gap: 4px; border-radius: 999px; background: #e2e8f0; }
@@ -68,7 +85,8 @@ $jalur = [
 
   /* Warna pembeda: hijau = gratis, oranye = berbayar, biru = loket */
   .alur .kolom { --warna: #1454df; --muda: #e6f0ff; }
-  .alur .gratis, .alur .offline_gratis { --warna: #047857; --muda: #d1fae5; }
+  .alur .gratis { --warna: #047857; --muda: #d1fae5; }
+  .alur .offline_gratis { --warna: #1454df; --muda: #e6f0ff; }
   .alur .berbayar, .alur .offline_berbayar { --warna: #b45309; --muda: #fef3c7; }
   .alur .panel { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); gap: 16px; }
   .alur .panel[hidden] { display: none; }
@@ -85,19 +103,24 @@ $jalur = [
   @media (max-width: 700px) {
     .alur .panel, .alur .panel.tunggal { grid-template-columns: minmax(0, 1fr); }
     .alur .pembatas { height: 48px; }
+    .alur { margin: 24px auto; padding: 0 18px; }
+    .alur ol { gap: 18px; }
+    .alur .kartu { min-height: 100px; padding: 23px 16px 16px; grid-template-columns: minmax(0, 1fr) 32px; column-gap: 10px; }
+    .alur .kartu:hover, .alur .kartu:focus, .alur .kartu:active { transform: none; }
+    .alur .kartu .tautan { overflow-wrap: anywhere; }
   }
 
   /* Desain card: putih polos, nomor di pojok, ikon di kanan */
   .alur ol { gap: 24px; }
-  .alur .kartu { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 40px; column-gap: 16px; align-content: start; padding: 30px 22px 22px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 6px 22px rgba(15, 23, 42, .1); transition: transform .25s, box-shadow .25s; }
-  .alur .kartu:hover, .alur .kartu:focus, .alur .kartu:active { z-index: 2; transform: scale(1.05); box-shadow: 0 18px 40px rgba(15, 23, 42, .18); }
+  .alur .kartu { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 36px; column-gap: 12px; align-content: start; padding: 25px 18px 18px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 6px 20px rgba(15, 23, 42, .09); transition: transform .25s, box-shadow .25s; }
+  .alur .kartu:hover, .alur .kartu:focus, .alur .kartu:active { z-index: 2; transform: scale(1.02); box-shadow: 0 14px 30px rgba(15, 23, 42, .15); }
   .alur .kartu:focus-visible { outline: 3px solid var(--warna); outline-offset: 3px; }
   .alur .atas { display: contents; }
-  .alur .no { position: absolute; top: -12px; left: -10px; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; background: var(--warna); color: #fff; font-size: .95rem; box-shadow: 0 4px 10px rgba(15, 23, 42, .2); }
-  .alur .atas .fa { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; color: var(--warna); font-size: 30px; }
+  .alur .no { position: absolute; top: -10px; left: -8px; width: 34px; height: 34px; line-height: 34px; border-radius: 50%; background: var(--warna); color: #fff; font-size: .85rem; box-shadow: 0 4px 10px rgba(15, 23, 42, .18); }
+  .alur .atas .fa { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; color: var(--warna); font-size: 26px; }
   .alur .kartu h3, .alur .kartu p, .alur .kartu .tautan { grid-column: 1; }
-  .alur .kartu h3 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.35; }
-  .alur .kartu p { font-size: .92rem; color: #64748b; }
+  .alur .kartu h3 { margin: 0 0 5px; font-size: 1rem; line-height: 1.35; }
+  .alur .kartu p { font-size: .88rem; line-height: 1.5; color: #64748b; }
   .alur .kartu .tautan { justify-self: start; margin-top: 12px; font-size: .9rem; text-decoration: none; }
   @media (prefers-reduced-motion: reduce) { .alur .kartu { transition: none; } }
 
@@ -107,7 +130,23 @@ $jalur = [
   .alur .konfirmasi[hidden] { display: none; }
   .alur .konfirmasi p { flex: 1 1 320px; }
   .alur .konfirmasi a { padding: 10px 18px; border-radius: 999px; background: #047857; color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; }
-  .alur .kartu { box-sizing: border-box; min-height: 132px; }
+  .alur .kartu { box-sizing: border-box; min-height: 112px; }
+
+  /* Efek fade + slide-up saat elemen mulai terlihat di layar */
+  .alur .tunggu,
+  .banner-alur img.tunggu { opacity: 0; }
+  .alur .naik,
+  .banner-alur img.naik { animation: alurNaik .7s ease-out backwards; }
+  @keyframes alurNaik {
+    from { opacity: 0; transform: translateY(60px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .alur .tunggu,
+    .banner-alur img.tunggu { opacity: 1; }
+    .alur .naik,
+    .banner-alur img.naik { animation: none; }
+  }
 </style>
 
 <header class="banner-alur">
@@ -187,6 +226,22 @@ $jalur = [
     document.querySelector('.alur .konfirmasi').hidden = t.dataset.jalur !== 'online';
   }));
 
+  // Card dan maskot meluncur naik dengan efek fade saat mulai terlihat.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pengamat = new IntersectionObserver(daftar => {
+      daftar.filter(d => d.isIntersecting).forEach((d, i) => {
+        d.target.style.animationDelay = (i * 0.15) + 's';
+        d.target.classList.replace('tunggu', 'naik');
+        d.target.addEventListener('animationend', () => d.target.classList.remove('naik'), { once: true });
+        pengamat.unobserve(d.target);
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.alur .kartu, .banner-alur img').forEach(el => {
+      el.classList.add('tunggu');
+      pengamat.observe(el);
+    });
+  }
 })();
 </script>
 <?php include 'includes/footer.php'; ?>
