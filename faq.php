@@ -36,9 +36,12 @@ $daftarFaq = [
             </ol>
             <p>Untuk keterangan lebih lanjut dapat melihat pada Peraturan BMKG pada <a href="docs/kebijakan-pengaksesan-data-2022.pdf" target="_blank" rel="noopener noreferrer"><strong>tautan berikut</strong></a>.</p>',
     ],
-    [
+[
         'tanya' => 'Bagaimanakah jam pelayanan PTSP BMKG Kalbar?',
-        'jawab' => '<p>Hari: Senin s/d Jumat, waktu: 09.00 s/d 15.00 WIB, dan istirahat: 12.00 s/d 13.00 WIB.</p>',
+        'jawab' => '<ul>
+                <li><strong>Senin – Kamis:</strong> 08.00 – 15.00 WIB (Istirahat: 12.00 – 13.00 WIB)</li>
+                <li><strong>Jumat:</strong> 08.00 – 15.30 WIB (Istirahat: 11.30 – 13.00 WIB)</li>
+            </ul>',
     ],
     [
         'tanya' => 'Melalui apa saja pelanggan dapat mengontak PTSP BMKG Kalbar?',
@@ -117,7 +120,8 @@ $daftarFaq = [
   }
   .ptsp-faq-answer p { margin: 0 0 .65rem; }
   .ptsp-faq-answer p:last-child { margin-bottom: 0; }
-  .ptsp-faq-answer ol { margin: .4rem 0 .65rem 1.25rem; padding: 0; }
+  .ptsp-faq-answer ol { margin: .4rem 0 .65rem 1.25rem; padding: 0; } 
+  .ptsp-faq-answer ul { margin: .4rem 0 .65rem 1.25rem; padding: 0; }
   .ptsp-faq-answer li { margin-bottom: .45rem; }
   .ptsp-faq-answer a { color: var(--blue); font-weight: 600; }
 
