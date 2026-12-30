@@ -2,110 +2,191 @@
 $pageTitle = 'Alur Pelayanan';
 include 'includes/header.php';
 
-// Disalin dari infografis Alur Pelayanan PTSP Online
-$langkah = [
-    ['Registrasi pelanggan', 'Bagi pelanggan yang belum mempunyai akun, dapat melakukan registrasi terlebih dahulu untuk memperoleh akun agar dapat login.'],
-    ['Login aplikasi', 'Bagi pelanggan yang sudah mempunyai akun, dapat langsung login ke aplikasi PTSP.'],
-    ['Melengkapi data', 'Bagi pelanggan yang baru pertama login, wajib melengkapi data pribadi agar menu permintaan data di halaman utama dapat tampil.'],
-    ['Input permintaan data', 'Pelanggan mengisi jenis kegiatan, jenis permintaan data, dan lokasi data yang dibutuhkan.'],
-    ['Unggah syarat', 'Pelanggan melakukan upload berkas yang menjadi syarat dalam permohonan data.'],
-    ['Terima invoice', 'Pelanggan yang telah mengunggah berkas syarat permohonan data secara lengkap akan mendapatkan invoice pembayaran jika data atau informasi tersedia.'],
-    ['Unggah bukti bayar', 'Pelanggan yang sudah melakukan pembayaran, melakukan upload bukti bayar di aplikasi PTSP dan menunggu verifikasi pembayaran.'],
-    ['Permohonan data diproses', 'Setelah pembayaran terverifikasi, permohonan data pelanggan akan diproses.'],
-    ['Unduh dokumen', 'Permohonan data selesai diproses, pelanggan dapat mengunduh dokumen berupa surat pengantar, kuitansi, dan data yang dibutuhkan di aplikasi PTSP.'],
-    ['Permohonan data selesai', 'Proses permohonan data selesai. Pelanggan selanjutnya dapat mengisi survey IKM.'],
+// Format tiap langkah: judul, isi, ikon
+$jalur = [
+    // Jalur online untuk permohonan data Rp 0 (kolom kiri)
+    'gratis' => [
+        ['Mengisi Formulir Permohonan', 'Pemohon mengisi formulir permohonan data secara online.', 'pencil-square-o'],
+        ['Pemeriksaan Dokumen', 'Petugas memeriksa kelengkapan dokumen dan ketersediaan data.', 'search'],
+        ['Pengolahan Data', 'Petugas memproses dan menganalisis data sesuai permintaan pemohon.', 'cogs'],
+        ['Penerimaan Data', 'Pemohon menerima dokumen/informasi data meteorologi yang diminta.', 'download'],
+        ['Pengisian Form IKM', 'Pemohon mengisi survei Indeks Kepuasan Masyarakat (IKM).', 'bar-chart'],
+    ],
+    // Jalur online untuk permohonan data berbayar (kolom kanan)
+    'berbayar' => [
+        ['Mengisi Formulir Permohonan', 'Pemohon mengisi formulir permohonan data secara online.', 'pencil-square-o'],
+        ['Pemeriksaan Dokumen', 'Petugas memeriksa kelengkapan dokumen, ketersediaan data, serta rincian biaya.', 'search'],
+        ['Pengiriman Kode Billing', 'Petugas mengirimkan rincian tarif beserta kode billing PNBP sebagai nomor rekening pembayaran.', 'file-text-o'],
+        ['Kirim Bukti Transfer', 'Pemohon melakukan pembayaran sesuai tarif dan mengirimkan bukti transfer.', 'upload'],
+        ['Pengolahan Data', 'Petugas memproses dan menganalisis data sesuai permintaan pemohon.', 'cogs'],
+        ['Penerimaan Data', 'Pemohon menerima dokumen/informasi data meteorologi yang diminta.', 'download'],
+        ['Pengisian Form IKM', 'Pemohon mengisi survei Indeks Kepuasan Masyarakat (IKM).', 'bar-chart'],
+    ],
+    // Jalur offline untuk permohonan data Rp.0,- (kolom kiri)
+    'offline_gratis' => [
+        ['Datang ke Loket PTSP', 'Pemohon datang langsung ke loket PTSP BMKG Kalimantan Barat.', 'building-o'],
+        ['Pemeriksaan Dokumen', 'Petugas memeriksa kelengkapan berkas dan ketersediaan data.', 'search'],
+        ['Konfirmasi & Proses', 'Petugas memproses permintaan data pemohon.', 'cogs'],
+        ['Penyerahan Data', 'Pemohon menerima dokumen/informasi data meteorologi.', 'archive'],
+        ['Pengisian Form IKM', 'Pemohon mengisi formulir Indeks Kepuasan Masyarakat (IKM).', 'check-square-o'],
+    ],
+    // Jalur offline untuk permohonan data berbayar (kolom kanan)
+    'offline_berbayar' => [
+        ['Datang ke Loket PTSP', 'Pemohon datang langsung ke loket PTSP BMKG Kalimantan Barat.', 'building-o'],
+        ['Pemeriksaan Dokumen', 'Petugas memeriksa kelengkapan berkas, ketersediaan data, serta rincian biaya.', 'search'],
+        ['Pembayaran & Bukti Transfer', 'Pemohon melakukan pembayaran dan menunjukkan bukti transfer kepada petugas.', 'money'],
+        ['Konfirmasi & Proses', 'Petugas mengonfirmasi pembayaran dan memproses permintaan data pemohon.', 'cogs'],
+        ['Penyerahan Data', 'Pemohon menerima dokumen/informasi data meteorologi.', 'archive'],
+        ['Pengisian Form IKM', 'Pemohon mengisi formulir Indeks Kepuasan Masyarakat (IKM).', 'check-square-o'],
+    ],
 ];
 ?>
-  <h1 style="text-align:center; margin-top:32px">Alur Pelayanan</h1>
-
 <style>
-  .alur { max-width: 900px; margin: 32px auto; padding: 0 16px; }
-  .alur ol { list-style: none; margin: 0; padding: 0; position: relative; }
-  .alur ol::before { content: ""; position: absolute; top: 24px; bottom: var(--sisa, 0px); left: 50%; width: 2px; margin-left: -1px; background: #059669; }
-  .alur li { position: relative; width: 50%; margin-left: 50%; padding: 0 0 32px 48px; box-sizing: border-box; }
-  .alur li:nth-child(odd) { margin-left: 0; padding: 0 48px 32px 0; text-align: left; }
-  .alur .no { position: absolute; top: 4px; left: -20px; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; background: #1454df; color: #fff; font-weight: 700; text-align: center; }
-  .alur li:nth-child(odd) .no { left: auto; right: -20px; }
-  .alur li:nth-child(2) .no { background: #059669; }
-  .alur .kartu { background: #fff; color: #44546a; border: 1px solid #dde3ee; border-radius: 12px; padding: 20px; box-shadow: 0 4px 14px rgba(20, 84, 223, .08); }
+  .banner-alur { background: #071d49; color: #fff; padding: 2.25rem 0; }
+  .banner-alur .isi { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .banner-alur h1 { margin: 0 0 .5rem; color: #fff; font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+  .banner-alur p { margin: 0; max-width: 680px; color: rgba(255,255,255,.85); line-height: 1.6; }
+  .banner-alur img { width: 150px; height: auto; flex-shrink: 0; }
+  @media (max-width: 640px) { .banner-alur img { display: none; } }
+
+  .alur { max-width: 1000px; margin: 32px auto; padding: 0 16px; }
+  .alur .pilihan { display: flex; width: max-content; max-width: 100%; margin: 0 auto 32px; padding: 5px; gap: 4px; border-radius: 999px; background: #e2e8f0; }
+  .alur .pilihan button { padding: 10px 22px; border: 0; border-radius: 999px; background: transparent; color: #64748b; font: inherit; font-weight: 700; cursor: pointer; }
+  .alur .pilihan button[aria-pressed="true"] { background: #fff; color: #1454df; box-shadow: 0 3px 10px rgba(15, 23, 42, .12); }
+  .alur .pilihan .fa { margin-right: 8px; }
+  .alur h2 { margin: 0 0 16px; color: #0f172a; font-size: 1.25rem; }
+  .alur ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .alur .kartu { background: #fff; color: #44546a; border: 1px solid #dde3ee; border-radius: 16px; padding: 20px; box-shadow: 0 4px 14px rgba(20, 84, 223, .08); transition: transform .25s, border-color .25s; }
+  .alur .kartu:hover { transform: translateY(-3px); border-color: #1454df; }
+  .alur .atas { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .alur .no { width: 40px; height: 40px; line-height: 40px; border-radius: 50%; background: #1454df; color: #fff; font-weight: 700; text-align: center; }
+  .alur .atas .fa { color: #94a3b8; font-size: 26px; }
   .alur h3 { margin: 0 0 8px; font-size: 1.1rem; color: #0f172a; }
   .alur p { margin: 0; line-height: 1.6; }
+  .alur .tautan { display: inline-block; margin-top: 10px; color: #1454df; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .alur .kartu { transition: none; } }
 
+  /* Warna pembeda: hijau = gratis, oranye = berbayar, biru = loket */
+  .alur .kolom { --warna: #1454df; --muda: #e6f0ff; }
+  .alur .gratis, .alur .offline_gratis { --warna: #047857; --muda: #d1fae5; }
+  .alur .berbayar, .alur .offline_berbayar { --warna: #b45309; --muda: #fef3c7; }
+  .alur .panel { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); gap: 16px; }
+  .alur .panel[hidden] { display: none; }
+  .alur .panel.tunggal { grid-template-columns: minmax(0, 480px); justify-content: center; }
+  .alur .kolom { transition: opacity .25s; }
+  .alur .judul { text-align: center; margin-bottom: 20px; }
+  .alur .judul h2 { margin: 0 0 8px; color: var(--warna); font-size: 1.35rem; }
+  .alur .kartu { border-top: 4px solid var(--warna); }
+  .alur .kartu:hover { border-color: var(--warna); }
+  .alur .no { background: var(--warna); }
+  .alur h3, .alur .tautan { color: var(--warna); }
+
+  .alur .pembatas { position: relative; }
   @media (max-width: 700px) {
-    .alur ol::before { left: 20px; }
-    .alur li, .alur li:nth-child(odd) { width: 100%; margin-left: 0; padding: 0 0 24px 56px; text-align: left; }
-    .alur .no, .alur li:nth-child(odd) .no { left: 0; right: auto; }
+    .alur .panel, .alur .panel.tunggal { grid-template-columns: minmax(0, 1fr); }
+    .alur .pembatas { height: 48px; }
   }
-  .alur li.garis { position: absolute; top: 24px; left: 50%; width: 4px; height: 0; margin: 0 0 0 -2px; padding: 0; border-radius: 4px; background: #10b981; transition: height .15s linear; }
-  .alur .no { z-index: 1; transition: transform .25s, background .25s, box-shadow .25s; }
-  .alur li.lewat .no { background: #10b981; }
-  .alur li.pilih .no { transform: scale(1.2); box-shadow: 0 0 0 7px rgba(16, 185, 129, .2); }
-  .alur .kartu { cursor: pointer; transition: transform .25s, border-color .25s, box-shadow .25s; }
-  .alur .kartu:hover, .alur li.pilih .kartu { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(5, 150, 105, .18); }
-  .alur .kartu:focus-visible { outline: 3px solid #1454df; outline-offset: 3px; }
-  @media (max-width: 700px) { .alur li.garis { width: 4px; margin: 0 0 0 -2px; padding: 0; left: 20px; } }
-  @media (prefers-reduced-motion: reduce) { .alur .garis, .alur .no, .alur .kartu { transition: none; } }
-  @media (max-width: 700px) {
-    .alur li:not(.garis) { padding-bottom: 12px; }
-    .alur .kartu { padding: 14px; }
-    .alur h3 { font-size: 1rem; }
-    .alur p { font-size: .875rem; line-height: 1.5; }
-  }
-  .alur li.pilih .kartu { background: #ecfdf5; border-color: #10b981; }
-  .alur .ikon { display: inline-block; width: 40px; height: 40px; line-height: 40px; margin-right: 10px; border-radius: 10px; background: #e6f0ff; color: #1454df; font-size: 18px; text-align: center; vertical-align: middle; transition: background .25s, color .25s, transform .25s; }
-  .alur .atas { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .alur .atas .ikon { flex-shrink: 0; margin: 0; }
-  .alur .atas h3 { margin: 0; }
-  .alur .kartu:hover .ikon { transform: scale(1.12) rotate(-6deg); }
-  .alur li.pilih .ikon { background: #059669; color: #fff; }
-  @media (prefers-reduced-motion: reduce) { .alur .ikon { transition: none; } }
+
+  /* Desain card: putih polos, nomor di pojok, ikon di kanan */
+  .alur ol { gap: 24px; }
+  .alur .kartu { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 40px; column-gap: 16px; align-content: start; padding: 30px 22px 22px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 6px 22px rgba(15, 23, 42, .1); transition: transform .25s, box-shadow .25s; }
+  .alur .kartu:hover, .alur .kartu:focus, .alur .kartu:active { z-index: 2; transform: scale(1.05); box-shadow: 0 18px 40px rgba(15, 23, 42, .18); }
+  .alur .kartu:focus-visible { outline: 3px solid var(--warna); outline-offset: 3px; }
+  .alur .atas { display: contents; }
+  .alur .no { position: absolute; top: -12px; left: -10px; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; background: var(--warna); color: #fff; font-size: .95rem; box-shadow: 0 4px 10px rgba(15, 23, 42, .2); }
+  .alur .atas .fa { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; color: var(--warna); font-size: 30px; }
+  .alur .kartu h3, .alur .kartu p, .alur .kartu .tautan { grid-column: 1; }
+  .alur .kartu h3 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.35; }
+  .alur .kartu p { font-size: .92rem; color: #64748b; }
+  .alur .kartu .tautan { justify-self: start; margin-top: 12px; font-size: .9rem; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { .alur .kartu { transition: none; } }
+
+  /* Catatan konfirmasi WhatsApp */
+  .alur .konfirmasi { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0 0 32px; padding: 16px 20px; border: 1px solid #a7f3d0; border-radius: 16px; background: #ecfdf5; color: #064e3b; }
+  .alur .konfirmasi .fa { color: #059669; font-size: 30px; }
+  .alur .konfirmasi[hidden] { display: none; }
+  .alur .konfirmasi p { flex: 1 1 320px; }
+  .alur .konfirmasi a { padding: 10px 18px; border-radius: 999px; background: #047857; color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; }
+  .alur .kartu { box-sizing: border-box; min-height: 132px; }
 </style>
 
-<?php $ikon = ['user-plus', 'sign-in', 'address-card-o', 'pencil-square-o', 'upload', 'file-text-o', 'credit-card', 'hourglass-half', 'download', 'check-circle']; ?>
+<header class="banner-alur">
+  <div class="isi">
+    <div>
+      <h1>Alur Pelayanan</h1>
+      <p>Langkah permohonan data di PTSP Online BMKG Provinsi Kalimantan Barat, dari registrasi sampai dokumen diterima.</p>
+    </div>
+    <img src="img/simega-live-chat.png" alt="Maskot PTSP melambaikan tangan">
+  </div>
+</header>
+
 <section class="alur">
-  <ol>
-    <li class="garis" aria-hidden="true"></li>
-    <?php foreach ($langkah as $i => [$judul, $isi]): ?>
-      <li>
-        <span class="no" aria-hidden="true"><?= $i + 1 ?></span>
-        <div class="kartu" tabindex="0">
-          <div class="atas">
-            <i class="ikon fa fa-<?= $ikon[$i] ?? 'circle' ?>" aria-hidden="true"></i>
-            <h3><?= htmlspecialchars($judul) ?></h3>
+  <div class="pilihan" role="group" aria-label="Pilih jalur pelayanan">
+    <button type="button" data-jalur="online" aria-pressed="true"><i class="fa fa-globe" aria-hidden="true"></i>Jalur Online</button>
+    <button type="button" data-jalur="offline" aria-pressed="false"><i class="fa fa-building" aria-hidden="true"></i>Jalur Offline (Loket)</button>
+  </div>
+
+  <?php
+  // Nomor WA diambil dari data halaman Kontak
+  $berkasKontak = __DIR__ . '/includes/kontak-data.php';
+  $k = file_exists($berkasKontak) ? require $berkasKontak : [];
+  $linkWa = !empty($k['wa']) ? 'https://wa.me/' . $k['wa'] : 'profil-kontak.php';
+  ?>
+  <div class="konfirmasi" role="note">
+    <i class="fa fa-whatsapp" aria-hidden="true"></i>
+    <p><strong>Penting:</strong> Untuk layanan <strong>Rp.0,-</strong> maupun <strong>berbayar</strong>, pemohon wajib mengonfirmasi permohonan melalui WhatsApp yang tertera setelah mengunggah data atau berkas persyaratan secara online.</p>
+    <a href="<?= htmlspecialchars($linkWa) ?>" target="_blank" rel="noopener noreferrer">Konfirmasi via WhatsApp<?= !empty($k['wa_tampil']) ? ' (' . htmlspecialchars($k['wa_tampil']) . ')' : '' ?></a>
+  </div>
+
+  <?php
+  $info = [
+      'gratis'   => ['Permohonan Data Rp.0,-', 'GRATIS'],
+      'berbayar' => ['Permohonan Data Berbayar', 'BERBAYAR'],
+      'offline_gratis'   => ['Permohonan Data Rp.0,-', 'GRATIS'],
+      'offline_berbayar' => ['Permohonan Data Berbayar', 'BERBAYAR'],
+  ];
+  $panel = ['online' => ['gratis', 'berbayar'], 'offline' => ['offline_gratis', 'offline_berbayar']];
+  ?>
+  <?php foreach ($panel as $mode => $daftarKolom): ?>
+    <div class="panel<?= count($daftarKolom) === 1 ? ' tunggal' : '' ?>" data-jalur="<?= $mode ?>"<?= $mode === 'online' ? '' : ' hidden' ?>>
+      <?php foreach ($daftarKolom as $urut => $kode): ?>
+        <?php if ($urut === 1): ?>
+          <div class="pembatas" aria-hidden="true"></div>
+        <?php endif; ?>
+        <div class="kolom <?= $kode ?>" data-kolom="<?= $kode ?>">
+          <div class="judul">
+            <h2><?= $info[$kode][0] ?></h2>
           </div>
-          <p><?= htmlspecialchars($isi) ?></p>
+          <ol>
+            <?php foreach ($jalur[$kode] as $i => [$judul, $isi, $ikon]): ?>
+              <li class="kartu" tabindex="0">
+                <div class="atas">
+                  <span class="no" aria-hidden="true"><?= sprintf('%02d', $i + 1) ?></span>
+                  <i class="fa fa-<?= $ikon ?>" aria-hidden="true"></i>
+                </div>
+                <h3><?= htmlspecialchars($judul) ?></h3>
+                <p><?= htmlspecialchars($isi) ?></p>
+                <?php if ($mode === 'online' && $i === 0): ?>
+                  <a class="tautan" href="formulir-permohonan.php">Akses Formulir Permohonan Data <i class="fa fa-external-link" aria-hidden="true"></i></a>
+                <?php endif; ?>
+              </li>
+            <?php endforeach; ?>
+          </ol>
         </div>
-      </li>
-    <?php endforeach; ?>
-  </ol>
+      <?php endforeach; ?>
+    </div>
+  <?php endforeach; ?>
 </section>
 
 <script>
 (function () {
-  const daftar = document.querySelector('.alur ol');
-  const garis = daftar.querySelector('.garis');
-  const item = daftar.querySelectorAll('li:not(.garis)');
+  const tombol = document.querySelectorAll('.alur .pilihan button');
+  tombol.forEach(t => t.addEventListener('click', () => {
+    tombol.forEach(x => x.setAttribute('aria-pressed', x === t));
+    document.querySelectorAll('.alur .panel').forEach(p => p.hidden = p.dataset.jalur !== t.dataset.jalur);
+    document.querySelector('.alur .konfirmasi').hidden = t.dataset.jalur !== 'online';
+  }));
 
-  function isiGaris() {
-    const kotak = daftar.getBoundingClientRect();
-    const mentok = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    const tinggi = mentok ? kotak.height : Math.max(0, Math.min(kotak.height, window.innerHeight * 0.6 - kotak.top));
-    const akhir = item[item.length - 1].offsetTop + 24; // tengah bulatan terakhir
-    garis.style.height = Math.max(0, Math.min(tinggi, akhir) - 24) + 'px';
-    daftar.style.setProperty('--sisa', (kotak.height - akhir) + 'px');
-    item.forEach(li => li.classList.toggle('lewat', li.offsetTop + 24 <= tinggi));
-  }
-
-  item.forEach(li => {
-    const kartu = li.querySelector('.kartu');
-    const pilih = () => item.forEach(x => x.classList.toggle('pilih', x === li));
-    kartu.addEventListener('click', pilih);
-    kartu.addEventListener('focus', pilih);
-  });
-
-  window.addEventListener('scroll', isiGaris, { passive: true });
-  window.addEventListener('resize', isiGaris);
-  isiGaris();
 })();
 </script>
 <?php include 'includes/footer.php'; ?>
