@@ -47,15 +47,24 @@ $layanan = [
     .standar .maskot { width: 130px; }
     .standar .samping { gap: 12px; }
   }
-  .banner-standar { background: #061d49; color: #fff; padding: 40px 0; }
-  .banner-standar .isi { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: calc(100% - 40px); max-width: 1440px; margin: 0 auto; }
-  .banner-standar h1 { margin: 0 0 16px; color: #fff; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.2; }
-  .banner-standar p { margin: 0; max-width: 620px; font-size: 1.05rem; line-height: 1.6; color: #dbe3ef; }
-  .banner-standar img { width: 180px; height: auto; flex-shrink: 0; }
-  @media (max-width: 700px) {
-    .banner-standar { padding: 28px 0; }
-    .banner-standar img { width: 96px; }
-  }
+  .banner-standar { background: #071d49; color: #fff; padding: 2.25rem 0; }
+  .banner-standar .isi { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .banner-standar h1 { margin: 0 0 .5rem; color: #fff; font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+  .banner-standar p { margin: 0; max-width: 680px; color: rgba(255,255,255,.85); line-height: 1.6; }
+
+  /* Tampilan baru jadwal */
+  .standar .jadwal { position: relative; padding-bottom: 24px; border-radius: 24px; border: 1px solid #e2e8f0; }
+  .standar .jadwal h3 { position: relative; overflow: hidden; padding: 24px; font-size: 1.3rem;
+                        background: linear-gradient(135deg, #0b2a6b, #1454df); }
+  .standar .jadwal h3::after { content: ""; position: absolute; right: -28px; top: -42px; width: 100px; height: 100px;
+                               border-radius: 50%; border: 18px solid rgba(255,255,255,.14); }
+  .standar .jadwal.hari-ini { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16,185,129,.18), 0 18px 36px rgba(5,150,105,.2); }
+  .standar .jadwal.hari-ini h3 { background: linear-gradient(135deg, #047857, #10b981); }
+  .standar .penanda { min-height: 30px; margin-top: 16px; }
+  .standar .penanda:not(:empty) { width: max-content; margin-left: auto; margin-right: auto; padding: 4px 16px;
+                                  line-height: 22px; border-radius: 999px; background: #d1fae5; }
+  .standar .jam { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 8px 8px 16px; }
+
 </style>
 
 <header class="banner-standar">
@@ -64,7 +73,6 @@ $layanan = [
       <h1>Standar Layanan PTSP</h1>
       <p>Waktu pengerjaan dan jadwal pelayanan PTSP Online BMKG Provinsi Kalimantan Barat.</p>
     </div>
-    <img src="img/simega-live-chat.png" alt="Maskot PTSP melambaikan tangan">
   </div>
 </header>
 

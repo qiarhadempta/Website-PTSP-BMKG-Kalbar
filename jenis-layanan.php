@@ -12,6 +12,23 @@ if (!function_exists('rupiah')) {
 
 $data        = require __DIR__ . '/includes/tarif-data.php';
 $berkasTarif = 'docs/pp-47-2018-jenis-dan-tarif-pnbp-bmkg.pdf';
+
+// Ikon card layanan gratis, dicocokkan dengan judul card
+$ikonGratis = [
+    // topi wisuda
+    'Pendidikan dan penelitian nonkomersial' => '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+    // segitiga peringatan
+    'Penanggulangan bencana' => '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    // hati
+    'Kegiatan sosial dan keagamaan' => '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
+    // perisai
+    'Pertahanan dan keamanan' => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    // gedung pemerintah
+    'Pemerintah atau pemerintah daerah' => '<path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-7 10 7z"/>',
+    // bola dunia
+    'Kewajiban atau komitmen internasional' => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
+];
+$ikonDefault = '<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>';
 ?>
 
 <style>
@@ -61,6 +78,9 @@ $berkasTarif = 'docs/pp-47-2018-jenis-dan-tarif-pnbp-bmkg.pdf';
   @media (min-width: 1000px) { .ptsp-gratis-grid { grid-template-columns: repeat(3, 1fr); } }
   .ptsp-gratis-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
                       border-left: 4px solid var(--green); padding: 1.15rem 1.3rem; }
+  .ptsp-gratis-ikon { width: 46px; height: 46px; margin-bottom: .8rem; border-radius: 12px; background: #ecfdf5;
+                      color: var(--green); display: flex; align-items: center; justify-content: center; }
+  .ptsp-gratis-ikon svg { width: 24px; height: 24px; }
   .ptsp-gratis-card h3 { margin: 0 0 .4rem; font-size: 1rem; color: var(--navy); }
   .ptsp-gratis-card p { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--muted); }
   .ptsp-gratis-card p + p { margin-top: .5rem; }
@@ -127,6 +147,9 @@ $berkasTarif = 'docs/pp-47-2018-jenis-dan-tarif-pnbp-bmkg.pdf';
       <div class="ptsp-gratis-grid">
         <?php foreach ($data['gratis'] as [$judul, $keterangan, $contoh]): ?>
           <article class="ptsp-gratis-card">
+            <span class="ptsp-gratis-ikon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $ikonGratis[$judul] ?? $ikonDefault ?></svg>
+            </span>
             <h3><?= e($judul) ?></h3>
             <p><?= e($keterangan) ?></p>
             <?php if ($contoh !== ''): ?><p><?= e($contoh) ?></p><?php endif; ?>
